@@ -1,2 +1,5 @@
 plurios-welcome_*_all
 *.deb
+*.tmp
+.output/
+tmp/

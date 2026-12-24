@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Orquesta la construcción del paquete .deb dentro de un contenedor.
+# Compatible con Docker y Podman. No requiere root en el host.
+# Uso: ./build [--engine docker|podman]
+
+SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+REPO_DIR="$SCRIPT_DIR"
+IMAGE_NAME="plurios-welcome-builder:ubuntu-24.04"
+CONTAINER_NAME="plurios-welcome-build-$$-$(date +%s)"
+OUTPUT_DIR_HOST="$REPO_DIR"
+OUTPUT_TMP=""
+CONTAINER_ENGINE=""
+REQUESTED_ENGINE=""
+
+log() {
+  printf '%s\n' "$*" >&2
+}
+
+fail() {
+  printf 'Error: %s\n' "$*" >&2
+  exit 1
+}
+
+cleanup() {
+  local status=$?
+  if [ -n "$CONTAINER_ENGINE" ] && [ -n "$CONTAINER_NAME" ]; then
+    "$CONTAINER_ENGINE" rm -f -- "$CONTAINER_NAME" >/dev/null 2>&1 || true
+  fi
+  if [ -n "$OUTPUT_TMP" ] && [ -d "$OUTPUT_TMP" ]; then
+    rm -rf -- "$OUTPUT_TMP"
+  fi
+  exit "$status"
+}
+trap cleanup EXIT INT TERM HUP
+
+need_file() {
+  [ -e "$1" ] || fail "falta el archivo requerido: $1"
+}
+
+usage() {
+  cat >&2 <<'EOF'
+Uso: ./build [--engine docker|podman]
+
+Opciones:
+  --engine NAME   Motor de contenedores: docker o podman
+  -h, --help      Mostrar esta ayuda
+EOF
+}
+
+parse_args() {
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --engine)
+        [ "$#" -ge 2 ] || fail "--engine requiere un valor: docker o podman"
+        REQUESTED_ENGINE="$2"
+        shift 2
+        ;;
+      -h|--help)
+        usage
+        exit 0
+        ;;
+      *)
+        fail "opción no reconocida: $1"
+        ;;
+    esac
+  done
+
+  if [ -n "$REQUESTED_ENGINE" ] && [ "$REQUESTED_ENGINE" != "docker" ] && [ "$REQUESTED_ENGINE" != "podman" ]; then
+    fail "motor no soportado: $REQUESTED_ENGINE (use docker o podman)"
+  fi
+}
+
+choose_engine() {
+  local candidate
+  local -a candidates
+  if [ -n "$REQUESTED_ENGINE" ]; then
+    candidates=("$REQUESTED_ENGINE")
+  else
+    candidates=(podman docker)
+  fi
+  for candidate in "${candidates[@]}"; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      if "$candidate" info >/dev/null 2>&1; then
+        CONTAINER_ENGINE="$candidate"
+        return 0
+      fi
+    fi
+  done
+  return 1
+}
+
+engine_supports_keep_id() {
+  [ "$CONTAINER_ENGINE" = "podman" ]
+}
+
+build_image() {
+  log "Construyendo imagen de build ($CONTAINER_ENGINE): $IMAGE_NAME"
+  "$CONTAINER_ENGINE" build -t "$IMAGE_NAME" -f "$REPO_DIR/Dockerfile" "$REPO_DIR" >/dev/null
+}
+
+run_build() {
+  local uid gid
+  uid=$(id -u)
+  gid=$(id -g)
+
+  OUTPUT_TMP=$(mktemp -d "${TMPDIR:-/tmp}/plurios-welcome-out.XXXXXX")
+  mkdir -p -- "$OUTPUT_TMP"
+
+  local -a run_cmd
+  run_cmd=("$CONTAINER_ENGINE" run --name "$CONTAINER_NAME" --rm --network=none)
+
+  if engine_supports_keep_id; then
+    run_cmd+=(--userns=keep-id)
+  fi
+  run_cmd+=(--user "${uid}:${gid}")
+  run_cmd+=(-v "$REPO_DIR:/src:ro")
+  run_cmd+=(-v "$OUTPUT_TMP:/output")
+  run_cmd+=(-w /work)
+  run_cmd+=("$IMAGE_NAME")
+  run_cmd+=(/bin/bash /src/scripts/build-package.sh --source /src --output /output)
+
+  log "Ejecutando build dentro del contenedor..."
+  "${run_cmd[@]}"
+}
+
+export_artifact() {
+  local artifact
+  artifact=$(find "$OUTPUT_TMP" -maxdepth 1 -type f -name '*.deb' | sort | head -n 1)
+  [ -n "$artifact" ] || fail "no se generó ningún archivo .deb"
+  [ -s "$artifact" ] || fail "el artefacto generado está vacío"
+
+  local dest="$OUTPUT_DIR_HOST/$(basename -- "$artifact")"
+  local tmp_dest="$dest.tmp.$$"
+
+  cp -f -- "$artifact" "$tmp_dest"
+  if [ ! -s "$tmp_dest" ]; then
+    rm -f -- "$tmp_dest"
+    fail "falló la copia del artefacto a la raíz del host"
+  fi
+  mv -f -- "$tmp_dest" "$dest"
+
+  [ -f "$dest" ] || fail "el artefacto no existe en la raíz del host: $dest"
+  [ -s "$dest" ] || fail "el artefacto en la raíz del host está vacío: $dest"
+
+  log "Paquete generado (host): $dest"
+  ls -lh -- "$dest" >&2
+}
+
+main() {
+  parse_args "$@"
+  need_file "$REPO_DIR/Dockerfile"
+  need_file "$REPO_DIR/scripts/build-package.sh"
+  need_file "$REPO_DIR/DEBIAN/control"
+  need_file "$REPO_DIR/usr/share/plurios/html/index.html"
+
+  if ! choose_engine; then
+    if [ -n "$REQUESTED_ENGINE" ]; then
+      fail "el motor solicitado no está disponible o no funciona sin root: $REQUESTED_ENGINE"
+    fi
+    fail "no se encontró Docker ni Podman funcionando sin root. Instala Docker o Podman y configura acceso rootless."
+  fi
+
+  log "Motor de contenedores: $CONTAINER_ENGINE"
+  build_image
+  run_build
+  export_artifact
+}
+
+main "$@"

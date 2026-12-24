@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Colinas y vegetación andina">
+  <defs>
+    <linearGradient id="haze2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f0e9" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#f1f0e9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 620 C 180 570, 320 640, 520 590 C 740 530, 900 640, 1100 585 C 1260 545, 1420 610, 1600 575 L1600 900 L0 900 Z" fill="#7f9670"/>
+  <path d="M0 700 C 160 650, 340 730, 560 680 C 780 630, 960 740, 1180 680 C 1340 645, 1480 700, 1600 670 L1600 900 L0 900 Z" fill="#6a8444"/>
+  <path d="M0 780 C 200 740, 380 820, 620 770 C 860 720, 1040 820, 1260 770 C 1400 745, 1520 790, 1600 770 L1600 900 L0 900 Z" fill="#5f7632"/>
+  <g fill="#4f6b2f" opacity="0.9">
+    <g transform="translate(80 620) scale(1.0)"><rect x="18" y="55" width="10" height="35" fill="#6b5a45"/><polygon points="23,0 0,40 46,40"/><polygon points="23,18 2,58 44,58"/><polygon points="23,36 4,74 42,74"/></g>
+    <g transform="translate(170 655) scale(0.75)"><rect x="18" y="55" width="10" height="35" fill="#6b5a45"/><polygon points="23,0 0,40 46,40"/><polygon points="23,18 2,58 44,58"/><polygon points="23,36 4,74 42,74"/></g>
+    <g transform="translate(1330 635) scale(0.95)"><rect x="18" y="55" width="10" height="35" fill="#6b5a45"/><polygon points="23,0 0,40 46,40"/><polygon points="23,18 2,58 44,58"/><polygon points="23,36 4,74 42,74"/></g>
+    <g transform="translate(1430 665) scale(0.72)"><rect x="18" y="55" width="10" height="35" fill="#6b5a45"/><polygon points="23,0 0,40 46,40"/><polygon points="23,18 2,58 44,58"/><polygon points="23,36 4,74 42,74"/></g>
+    <g transform="translate(1505 630) scale(0.9)"><rect x="18" y="55" width="10" height="35" fill="#6b5a45"/><polygon points="23,0 0,40 46,40"/><polygon points="23,18 2,58 44,58"/><polygon points="23,36 4,74 42,74"/></g>
+  </g>
+  <g fill="#587230">
+    <ellipse cx="260" cy="760" rx="70" ry="28"/><ellipse cx="340" cy="775" rx="55" ry="24"/>
+    <ellipse cx="1180" cy="770" rx="75" ry="30"/><ellipse cx="1260" cy="785" rx="55" ry="24"/>
+    <ellipse cx="980" cy="800" rx="60" ry="22"/>
+  </g>
+  <path d="M0 900 L0 835 C 120 850, 260 885, 420 860 C 560 840, 700 885, 860 860 C 1020 835, 1200 885, 1360 855 C 1460 838, 1540 855, 1600 845 L1600 900 Z" fill="#445926" opacity="0.72"/>
+  <path d="M0 900 L0 875 C 160 885, 340 905, 520 890 C 720 872, 920 905, 1120 888 C 1300 875, 1460 895, 1600 885 L1600 900 Z" fill="#3a4d20" opacity="0.55"/>
+  <g opacity="0.55">
+    <circle cx="300" cy="835" r="3" fill="#e7a34a"/><circle cx="318" cy="842" r="2.5" fill="#e8d36a"/>
+    <circle cx="1250" cy="842" r="3" fill="#e7a34a"/><circle cx="1270" cy="835" r="2.5" fill="#d86a6a"/>
+    <circle cx="110" cy="858" r="2.5" fill="#e8d36a"/>
+  </g>
+</svg>

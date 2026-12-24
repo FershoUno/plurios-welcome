@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Cielo y montañas andinas">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#3f7f7a"/>
+      <stop offset="35%" stop-color="#6fa8a0"/>
+      <stop offset="65%" stop-color="#b7cfc4"/>
+      <stop offset="100%" stop-color="#e8ece2"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f0e9" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f1f0e9" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F0E9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F1F0E9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="620" cy="280" rx="260" ry="160" fill="#F1F0E9" opacity="0.16"/>
+  <g fill="url(#sun)" opacity="0.40">
+    <polygon points="620,360 540,0 700,0"/>
+    <polygon points="620,360 350,0 470,0"/>
+    <polygon points="620,360 770,0 890,0"/>
+    <polygon points="620,360 150,40 280,0"/>
+    <polygon points="620,360 960,0 1090,40"/>
+    <polygon points="620,360 0,180 120,60"/>
+    <polygon points="620,360 1180,60 1300,180"/>
+  </g>
+  <g id="m-far">
+    <path d="M0 520 L120 360 L260 470 L420 300 L620 470 L760 320 L940 460 L1120 290 L1300 430 L1480 340 L1600 420 L1600 620 L0 620 Z" fill="#8a97a3" opacity="0.75"/>
+    <path d="M420 300 L500 390 L340 390 Z" fill="#eef0ea" opacity="0.55"/>
+    <path d="M760 320 L835 400 L685 400 Z" fill="#eef0ea" opacity="0.55"/>
+    <path d="M1120 290 L1210 390 L1030 390 Z" fill="#eef0ea" opacity="0.55"/>
+  </g>
+  <g id="m-mid">
+    <path d="M-20 640 L180 380 L360 560 L560 260 L760 540 L980 340 L1180 540 L1400 360 L1620 560 L1620 700 L-20 700 Z" fill="#6a7f8a"/>
+    <path d="M560 260 L640 380 L480 380 Z" fill="#f1f0e9" opacity="0.78"/>
+    <path d="M560 260 L600 340 L520 340 Z" fill="#d9e0dc" opacity="0.45"/>
+    <path d="M180 380 L245 470 L115 470 Z" fill="#eef0ea" opacity="0.62"/>
+    <path d="M980 340 L1055 440 L905 440 Z" fill="#eef0ea" opacity="0.65"/>
+    <path d="M1400 360 L1470 455 L1330 455 Z" fill="#eef0ea" opacity="0.55"/>
+    <path d="M560 260 L760 540 L560 540 Z" fill="#5a6f7a" opacity="0.35"/>
+    <path d="M980 340 L1180 540 L980 540 Z" fill="#5a6f7a" opacity="0.28"/>
+    <path d="M180 380 L360 560 L180 560 Z" fill="#5a6f7a" opacity="0.25"/>
+  </g>
+  <rect x="0" y="420" width="1600" height="180" fill="url(#haze)"/>
+</svg>

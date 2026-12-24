@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" role="img" aria-label="Llama andina estilizada">
+  <defs>
+    <linearGradient id="wool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf7ef"/>
+      <stop offset="100%" stop-color="#eadfcb"/>
+    </linearGradient>
+    <linearGradient id="wool2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3ead8"/>
+      <stop offset="100%" stop-color="#dccfb7"/>
+    </linearGradient>
+  </defs>
+  <!-- sombra -->
+  <ellipse cx="215" cy="470" rx="120" ry="18" fill="#414958" opacity="0.12"/>
+  <!-- patas traseras -->
+  <g fill="#d8c9ad">
+    <rect x="250" y="350" width="22" height="95" rx="10"/>
+    <rect x="285" y="345" width="22" height="100" rx="10"/>
+  </g>
+  <!-- cuerpo -->
+  <path d="M120 250 C120 190 165 165 225 165 C295 165 335 205 335 270 C335 335 300 365 245 365 L165 365 C130 365 120 320 120 270 Z" fill="url(#wool)"/>
+  <!-- detalle lana -->
+  <path d="M150 235 C170 210 205 200 235 205 C270 210 295 235 300 265" fill="none" stroke="#d8ccb5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M155 290 C185 315 235 320 280 305" fill="none" stroke="#d8ccb5" stroke-width="4" stroke-linecap="round"/>
+  <!-- patas delanteras -->
+  <g>
+    <rect x="165" y="350" width="22" height="100" rx="10" fill="#e6d8bf"/>
+    <rect x="200" y="355" width="22" height="95" rx="10" fill="#dcccae"/>
+    <rect x="163" y="438" width="26" height="12" rx="5" fill="#8a7662"/>
+    <rect x="198" y="438" width="26" height="12" rx="5" fill="#8a7662"/>
+    <rect x="248" y="433" width="26" height="12" rx="5" fill="#8a7662"/>
+    <rect x="283" y="433" width="26" height="12" rx="5" fill="#8a7662"/>
+  </g>
+  <!-- cuello -->
+  <path d="M145 270 C130 230 120 185 130 135 C138 92 170 70 210 78 C245 86 255 130 250 175 L235 255 Z" fill="url(#wool2)"/>
+  <!-- manta andina -->
+  <path d="M150 250 L248 228 L258 268 L155 292 Z" fill="#426E70"/>
+  <path d="M152 262 L252 240 L254 252 L154 274 Z" fill="#A4AD42"/>
+  <path d="M153 276 L255 254 L257 266 L155 288 Z" fill="#d86a6a" opacity="0.9"/>
+  <g fill="#F1F0E9" opacity="0.9">
+    <circle cx="175" cy="266" r="3"/><circle cx="195" cy="261" r="3"/><circle cx="215" cy="256" r="3"/><circle cx="235" cy="251" r="3"/>
+  </g>
+  <path d="M210 292 L235 286 L250 340 L220 350 Z" fill="#6F9694" opacity="0.9"/>
+  <path d="M220 305 L238 300 L246 330 L225 337 Z" fill="#e7a34a" opacity="0.85"/>
+  <!-- cabeza -->
+  <g id="head">
+    <ellipse cx="175" cy="95" rx="58" ry="42" fill="url(#wool)"/>
+    <!-- orejas -->
+    <path d="M132 72 L98 28 L140 55 Z" fill="#eadfcb"/>
+    <path d="M130 68 L110 40 L140 58 Z" fill="#d9b9a8"/>
+    <path d="M210 62 L255 28 L225 75 Z" fill="#eadfcb"/>
+    <path d="M214 66 L242 42 L222 74 Z" fill="#d9b9a8"/>
+    <!-- cara -->
+    <ellipse cx="188" cy="108" rx="38" ry="28" fill="#f7f1e4"/>
+    <!-- ojos -->
+    <g fill="#414958">
+      <ellipse cx="168" cy="98" rx="4.5" ry="5"/>
+      <ellipse cx="206" cy="98" rx="4.5" ry="5"/>
+      <circle cx="170" cy="96" r="1.5" fill="#F1F0E9"/>
+      <circle cx="208" cy="96" r="1.5" fill="#F1F0E9"/>
+    </g>
+    <!-- hocico -->
+    <path d="M178 112 C184 120 196 120 202 112" fill="none" stroke="#8a7662" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="190" cy="108" rx="5" ry="3.5" fill="#c9b39e"/>
+    <!-- mejillas -->
+    <ellipse cx="156" cy="110" rx="6" ry="4" fill="#e7b8a8" opacity="0.55"/>
+    <ellipse cx="224" cy="110" rx="6" ry="4" fill="#e7b8a8" opacity="0.55"/>
+  </g>
+  <!-- borlas -->
+  <g>
+    <line x1="255" y1="270" x2="270" y2="320" stroke="#d86a6a" stroke-width="3"/>
+    <circle cx="270" cy="324" r="5" fill="#d86a6a"/>
+    <line x1="262" y1="268" x2="282" y2="312" stroke="#e7a34a" stroke-width="3"/>
+    <circle cx="282" cy="316" r="5" fill="#e7a34a"/>
+    <line x1="248" y1="272" x2="258" y2="325" stroke="#6aaed8" stroke-width="3"/>
+    <circle cx="258" cy="329" r="5" fill="#6aaed8"/>
+  </g>
+</svg>
